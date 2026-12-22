@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Simple Calculator — Web Development Laboratory</title>
+    <!-- Google Fonts: Plus Jakarta Sans (UI) & JetBrains Mono (Numbers / Readout) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Design Tokens: Clean Engineering-Lab Aesthetic
+           ========================================================================== */
+        :root {
+            --bg-canvas: #f4f7f9;
+            --bg-dot: #cbd5e1;
+            --bg-card: #ffffff;
+            --bg-screen: #0f172a;
+            --bg-screen-err: #2a0d16;
+            --bg-screen-ok: #082726;
+            --ink-primary: #0f172a;
+            --ink-secondary: #475569;
+            --ink-muted: #64748b;
+            --border-subtle: #e2e8f0;
+            --teal-primary: #0d9488;
+            --teal-hover: #0f766e;
+            --teal-soft: #ccfbf1;
+            --teal-ink: #115e59;
+            --error-primary: #e11d48;
+            --error-soft: #ffe4e6;
+            --error-ink: #9f1239;
+            --radius-card: 20px;
+            --radius-md: 12px;
+            --radius-sm: 9px;
+            --radius-pill: 999px;
+            --shadow-card: 0 20px 48px -18px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Base Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--ink-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Main Centered Container */
+        .app-shell {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        /* Header Section */
+        .lab-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .lab-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: var(--radius-pill);
+            background-color: #ffffff;
+            border: 1px solid var(--border-subtle);
+            color: var(--teal-ink);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .lab-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--teal-primary);
+        }
+
+        .lab-header h1 {
+            font-size: clamp(1.65rem, 4vw, 2.05rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--ink-primary);
+            line-height: 1.2;
+        }
+
+        .lab-header p {
+            margin-top: 0.35rem;
+            font-size: 0.92rem;
+            color: var(--ink-muted);
+        }
+
+        /* Main Calculator Card */
+        .calc-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 1.6rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* ==========================================================================
+           Result Display Screen (DOM Output Container)
+           ========================================================================== */
+        .result-display {
+            background-color: var(--bg-screen);
+            color: #f8fafc;
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.35rem 1.25rem;
+            margin-bottom: 1.4rem;
+            border: 1.5px solid #1e293b;
+            transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-display.is-success {
+            background-color: var(--bg-screen-ok);
+            border-color: var(--teal-primary);
+        }
+
+        .result-display.is-error {
+            background-color: var(--bg-screen-err);
+            border-color: var(--error-primary);
+        }
+
+        .display-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .expression-preview {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            color: #94a3b8;
+            min-height: 1.25rem;
+            word-break: break-all;
+        }
+
+        .result-display.is-error .expression-preview {
+            color: #fda4af;
+        }
+
+        .status-pill {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-pill);
+            background-color: rgba(148, 163, 184, 0.18);
+            color: #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .result-display.is-success .status-pill {
+            background-color: rgba(20, 184, 166, 0.22);
+            color: #5eead4;
+        }
+
+        .result-display.is-error .status-pill {
+            background-color: rgba(244, 63, 94, 0.22);
+            color: #fda4af;
+        }
+
+        .result-value {
+            font-family: var(--font-mono);
+            font-size: clamp(1.85rem, 6vw, 2.6rem);
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            word-break: break-word;
+            color: #ffffff;
+        }
+
+        .result-display.is-error .result-value {
+            font-family: var(--font-sans);
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.45;
+            text-align: left;
+            color: #ffe4e6;
+        }
+
+        @keyframes resultPop {
+            0% { transform: translateY(4px) scale(0.985); opacity: 0.7; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .result-value.pop {
+            animation: resultPop 0.26s var(--ease);
+        }
+
+        /* ==========================================================================
+           Inputs Row with Swap Button
+           ========================================================================== */
+        .inputs-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0.75rem;
+            align-items: end;
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input[type="number"] {
+            width: 100%;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            background-color: #f8fafc;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.72rem 0.85rem;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-group input[type="number"]::placeholder {
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            font-weight: 400;
+            color: #94a3b8;
+        }
+
+        .input-group input[type="number"]:focus {
+            background-color: #ffffff;
+            border-color: var(--teal-primary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+        }
+
+        .input-group input[type="number"].input-error {
+            border-color: var(--error-primary);
+            background-color: #fff1f2;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+        }
+
+        .swap-btn {
+            width: 40px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-subtle);
+            background-color: #f8fafc;
+            color: var(--ink-secondary);
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .swap-btn:hover {
+            background-color: var(--teal-soft);
+            border-color: var(--teal-primary);
+            color: var(--teal-ink);
+        }
+
+        .swap-btn:active {
+            transform: scale(0.94);
+        }
+
+        .swap-btn:focus-visible {
+            outline: 2px solid var(--teal-primary);
+            outline-offset: 2px;
+        }
+
+        /* ==========================================================================
+           Operation Buttons Grid
+           ========================================================================== */
+        .operations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .op-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            padding: 0.78rem 0.5rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-subtle);
+            background-color: #ffffff;
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: transform 0.18s var(--ease), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+        }
+
+        .op-symbol {
+            font-family: var(--font-mono);
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--teal-primary);
+            transition: color 0.18s ease;
+        }
+
+        .op-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            transition: color 0.18s ease;
+        }
+
+        .op-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--teal-primary);
+            background-color: #f0fdfa;
+            box-shadow: 0 8px 18px -10px rgba(13, 148, 136, 0.45);
+        }
+
+        .op-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .op-btn.is-active {
+            background-color: var(--teal-primary);
+            border-color: var(--teal-hover);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -10px rgba(13, 148, 136, 0.65);
+        }
+
+        .op-btn.is-active .op-symbol,
+        .op-btn.is-active .op-label {
+            color: #ffffff;
+        }
+
+        .op-btn:focus-visible {
+            outline: 2px solid var(--teal-primary);
+            outline-offset: 2px;
+        }
+
+        /* ==========================================================================
+           Utility Row (Reset + Hint)
+           ========================================================================== */
+        .utility-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .reset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background-color: #f8fafc;
+            color: var(--ink-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .reset-btn:hover {
+            background-color: #fee2e2;
+            border-color: #fecaca;
+            color: var(--error-ink);
+        }
+
+        .reset-btn:focus-visible {
+            outline: 2px solid var(--error-primary);
+            outline-offset: 2px;
+        }
+
+        .utility-hint {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+        }
+
+        /* ==========================================================================
+           Recent Calculations History Panel (DOM createElement)
+           ========================================================================== */
+        .history-panel {
+            margin-top: 1.25rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 1.15rem 1.35rem;
+            box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.16);
+        }
+
+        .history-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .history-header h2 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .clear-history-btn {
+            background: none;
+            border: none;
+            color: var(--ink-muted);
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.2rem 0.45rem;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .clear-history-btn:hover {
+            color: var(--error-primary);
+            background-color: var(--error-soft);
+        }
+
+        .history-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .history-empty {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            text-align: center;
+            padding: 0.65rem 0;
+            font-style: italic;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.52rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background-color: #f8fafc;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .history-item:hover {
+            background-color: #f0fdfa;
+            border-color: var(--teal-primary);
+            transform: translateX(2px);
+        }
+
+        .history-result {
+            font-weight: 700;
+            color: var(--teal-ink);
+        }
+
+        /* ==========================================================================
+           Requirements Summary Strip & Footer
+           ========================================================================== */
+        .requirements-strip {
+            margin-top: 1.25rem;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            background-color: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-pill);
+            padding: 0.45rem 1rem;
+        }
+
+        .app-footer {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 1.25rem 0.85rem;
+            }
+
+            .calc-card {
+                padding: 1.2rem;
+            }
+
+            .inputs-row {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+
+            .swap-btn {
+                width: 100%;
+                height: 36px;
+                transform: rotate(90deg);
+            }
+
+            .swap-btn:active {
+                transform: rotate(90deg) scale(0.96);
+            }
+
+            .operations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .utility-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Respect Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Purpose: Interactive Simple Calculator for a Web Development Laboratory assignment demonstrating separate JS arithmetic functions, if/else division-by-zero validation, addEventListener() event handling, and dynamic DOM output manipulation. -->
+
+    <div class="app-shell">
+        <!-- Header -->
+        <header class="lab-header">
+            <div class="lab-badge">
+                <span class="lab-badge-dot" aria-hidden="true"></span>
+                Web Development Laboratory
+            </div>
+            <h1>Interactive Simple Calculator</h1>
+            <p>Perform accurate arithmetic with real-time validation and DOM output.</p>
+        </header>
+
+        <!-- Main Calculator Card -->
+        <main class="calc-card">
+            <!-- Requirement 6: Dedicated DOM Result Output Panel with aria-live -->
+            <section id="resultDisplay" class="result-display" aria-live="polite" aria-atomic="true">
+                <div class="display-top">
+                    <span id="expressionPreview" class="expression-preview">Enter two numbers below</span>
+                    <span id="statusPill" class="status-pill">Ready</span>
+                </div>
+                <div id="resultValue" class="result-value">0</div>
+            </section>
+
+            <!-- Requirement 1: Two Numeric Input Fields with Proper Labels & Swap Control -->
+            <div class="inputs-row">
+                <div class="input-group">
+                    <label for="num1">First Number</label>
+                    <input
+                        type="number"
+                        id="num1"
+                        step="any"
+                        placeholder="Enter first number"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    id="swapBtn"
+                    class="swap-btn"
+                    title="Swap first and second numbers"
+                    aria-label="Swap first and second numbers"
+                >⇄</button>
+
+                <div class="input-group">
+                    <label for="num2">Second Number</label>
+                    <input
+                        type="number"
+                        id="num2"
+                        step="any"
+                        placeholder="Enter second number"
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <!-- Requirement 2: Four Operation Buttons (handled via addEventListener) -->
+            <div class="operations-grid" role="group" aria-label="Arithmetic operations">
+                <button type="button" id="addBtn" class="op-btn" data-op="add">
+                    <span class="op-symbol" aria-hidden="true">+</span>
+                    <span class="op-label">Add</span>
+                </button>
+                <button type="button" id="subBtn" class="op-btn" data-op="subtract">
+                    <span class="op-symbol" aria-hidden="true">−</span>
+                    <span class="op-label">Subtract</span>
+                </button>
+                <button type="button" id="mulBtn" class="op-btn" data-op="multiply">
+                    <span class="op-symbol" aria-hidden="true">×</span>
+                    <span class="op-label">Multiply</span>
+                </button>
+                <button type="button" id="divBtn" class="op-btn" data-op="divide">
+                    <span class="op-symbol" aria-hidden="true">÷</span>
+                    <span class="op-label">Divide</span>
+                </button>
+            </div>
+
+            <!-- Utility Row: Reset Button & Helpful Hint -->
+            <div class="utility-row">
+                <button type="button" id="resetBtn" class="reset-btn">
+                    <span aria-hidden="true">↺</span>
+                    <span>Reset</span>
+                </button>
+                <span class="utility-hint">Supports integers, decimals &amp; negative numbers</span>
+            </div>
+        </main>
+
+        <!-- Compact Scrollable Calculation History Panel (created with document.createElement) -->
+        <section class="history-panel" aria-labelledby="historyHeading">
+            <div class="history-header">
+                <h2 id="historyHeading">Recent Calculations</h2>
+                <button type="button" id="clearHistoryBtn" class="clear-history-btn">Clear History</button>
+            </div>
+            <ul id="historyList" class="history-list">
+                <li class="history-empty">No calculations yet. Try an operation above.</li>
+            </ul>
+        </section>
+
+        <!-- Requirements Summary Strip -->
+        <div class="requirements-strip">
+            4 Separate Functions &bull; if/else Zero Guard &bull; addEventListener() &bull; DOM Output
+        </div>
+
+        <!-- Attribution Footer -->
+        <footer class="app-footer">
+            Web Development Laboratory &bull; Interactive Simple Calculator &bull; Priya Rani
+        </footer>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           Requirement 3: Separate, Standalone Arithmetic Functions
+           ========================================================================== */
+
+        /**
+         * Adds two numbers and returns the sum.
+         * @param {number} a - First operand
+         * @param {number} b - Second operand
+         * @returns {number}
+         */
+        function add(a, b) {
+            return a + b;
+        }
+
+        /**
+         * Subtracts the second number from the first and returns the difference.
+         * @param {number} a - First operand
+         * @param {number} b - Second operand
+         * @returns {number}
+         */
+        function subtract(a, b) {
+            return a - b;
+        }
+
+        /**
+         * Multiplies two numbers and returns the product.
+         * @param {number} a - First operand
+         * @param {number} b - Second operand
+         * @returns {number}
+         */
+        function multiply(a, b) {
+            return a * b;
+        }
+
+        /**
+         * Requirement 4: Divides the first number by the second using an if/else
+         * conditional statement to prevent division by zero.
+         * @param {number} a - Dividend
+         * @param {number} b - Divisor
+         * @returns {number|null} Returns null when dividing by zero
+         */
+        function divide(a, b) {
+            if (b === 0) {
+                return null;
+            } else {
+                return a / b;
+            }
+        }
+
+        /**
+         * Formats numeric results up to 10 decimal places and trims trailing zeros
+         * (e.g., 0.1 + 0.2 displays cleanly as 0.3).
+         * @param {number} value
+         * @returns {string}
+         */
+        function formatNumber(value) {
+            if (!Number.isFinite(value)) {
+                return String(value);
+            }
+            return Number.parseFloat(value.toFixed(10)).toString();
+        }
+
+        /* ==========================================================================
+           Requirement 5 & 6: Event Handling via addEventListener() & DOM Output
+           ========================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Query DOM elements using getElementById() and querySelectorAll()
+            const num1Input = document.getElementById('num1');
+            const num2Input = document.getElementById('num2');
+            const swapBtn = document.getElementById('swapBtn');
+            const addBtn = document.getElementById('addBtn');
+            const subBtn = document.getElementById('subBtn');
+            const mulBtn = document.getElementById('mulBtn');
+            const divBtn = document.getElementById('divBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const opButtons = document.querySelectorAll('.op-btn');
+
+            const resultDisplay = document.getElementById('resultDisplay');
+            const expressionPreview = document.getElementById('expressionPreview');
+            const resultValue = document.getElementById('resultValue');
+            const statusPill = document.getElementById('statusPill');
+
+            const historyList = document.getElementById('historyList');
+            const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+            const MAX_HISTORY_ITEMS = 8;
+
+            /** Clears error highlight borders on inputs */
+            function clearInputErrors() {
+                num1Input.classList.remove('input-error');
+                num2Input.classList.remove('input-error');
+            }
+
+            /** Sets the active highlight on the last clicked operation button */
+            function setActiveOperation(activeBtn) {
+                opButtons.forEach((btn) => btn.classList.remove('is-active'));
+                if (activeBtn) {
+                    activeBtn.classList.add('is-active');
+                }
+            }
+
+            /** Triggers a subtle pop animation when the display updates */
+            function animateResultValue() {
+                resultValue.classList.remove('pop');
+                void resultValue.offsetWidth;
+                resultValue.classList.add('pop');
+            }
+
+            /** Renders an error state inside the display panel without using alert() */
+            function showError(label, message) {
+                resultDisplay.classList.remove('is-success');
+                resultDisplay.classList.add('is-error');
+                expressionPreview.textContent = label;
+                resultValue.textContent = message;
+                statusPill.textContent = 'Error';
+                animateResultValue();
+            }
+
+            /** Renders a valid calculation result inside the display panel */
+            function showResult(expression, formattedResult) {
+                resultDisplay.classList.remove('is-error');
+                resultDisplay.classList.add('is-success');
+                expressionPreview.textContent = expression;
+                resultValue.textContent = formattedResult;
+                statusPill.textContent = 'Calculated';
+                animateResultValue();
+            }
+
+            /** Appends a recent calculation entry to the history log using createElement() */
+            function addHistoryEntry(a, b, symbol, formattedResult) {
+                const emptyNotice = historyList.querySelector('.history-empty');
+                if (emptyNotice) {
+                    emptyNotice.remove();
+                }
+
+                const li = document.createElement('li');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'history-item';
+                btn.title = 'Click to restore these numbers';
+
+                const exprSpan = document.createElement('span');
+                exprSpan.textContent = `${formatNumber(a)} ${symbol} ${formatNumber(b)} =`;
+
+                const resSpan = document.createElement('span');
+                resSpan.className = 'history-result';
+                resSpan.textContent = formattedResult;
+
+                btn.appendChild(exprSpan);
+                btn.appendChild(resSpan);
+
+                // Restore numbers into the input fields when a history item is clicked
+                btn.addEventListener('click', () => {
+                    num1Input.value = String(a);
+                    num2Input.value = String(b);
+                    clearInputErrors();
+                    num1Input.focus();
+                });
+
+                li.appendChild(btn);
+                historyList.prepend(li);
+
+                // Keep only the latest 8 calculations
+                while (historyList.children.length > MAX_HISTORY_ITEMS) {
+                    historyList.removeChild(historyList.lastElementChild);
+                }
+            }
+
+            /** Clears the calculation history and restores the empty-state message */
+            function clearHistory() {
+                historyList.innerHTML = '';
+                const emptyLi = document.createElement('li');
+                emptyLi.className = 'history-empty';
+                emptyLi.textContent = 'No calculations yet. Try an operation above.';
+                historyList.appendChild(emptyLi);
+            }
+
+            /** Resets inputs, result display, error states, and active button highlight */
+            function resetCalculator() {
+                num1Input.value = '';
+                num2Input.value = '';
+                clearInputErrors();
+                setActiveOperation(null);
+                resultDisplay.classList.remove('is-success', 'is-error');
+                expressionPreview.textContent = 'Enter two numbers below';
+                resultValue.textContent = '0';
+                statusPill.textContent = 'Ready';
+                num1Input.focus();
+            }
+
+            /**
+             * Validates inputs and runs the requested operation function.
+             * @param {'add'|'subtract'|'multiply'|'divide'} operation
+             * @param {HTMLElement} buttonEl
+             */
+            function handleCalculation(operation, buttonEl) {
+                clearInputErrors();
+
+                const raw1 = num1Input.value.trim();
+                const raw2 = num2Input.value.trim();
+                const a = parseFloat(raw1);
+                const b = parseFloat(raw2);
+
+                // Validate both numeric inputs using conditional checks
+                if (raw1 === '' || Number.isNaN(a) || raw2 === '' || Number.isNaN(b)) {
+                    if (raw1 === '' || Number.isNaN(a)) {
+                        num1Input.classList.add('input-error');
+                    }
+                    if (raw2 === '' || Number.isNaN(b)) {
+                        num2Input.classList.add('input-error');
+                    }
+                    setActiveOperation(null);
+                    showError('Input Required', 'Please enter valid numbers in both fields.');
+                    return;
+                }
+
+                let output;
+                let symbol;
+
+                if (operation === 'add') {
+                    output = add(a, b);
+                    symbol = '+';
+                } else if (operation === 'subtract') {
+                    output = subtract(a, b);
+                    symbol = '−';
+                } else if (operation === 'multiply') {
+                    output = multiply(a, b);
+                    symbol = '×';
+                } else if (operation === 'divide') {
+                    symbol = '÷';
+                    output = divide(a, b);
+
+                    // Guard against division by zero
+                    if (output === null) {
+                        num2Input.classList.add('input-error');
+                        setActiveOperation(buttonEl);
+                        showError(
+                            `${formatNumber(a)} ÷ 0`,
+                            'Cannot divide by zero. Please enter a non-zero second number.'
+                        );
+                        return;
+                    }
+                }
+
+                const formattedResult = formatNumber(output);
+                const expressionText = `${formatNumber(a)} ${symbol} ${formatNumber(b)} =`;
+
+                setActiveOperation(buttonEl);
+                showResult(expressionText, formattedResult);
+                addHistoryEntry(a, b, symbol, formattedResult);
+            }
+
+            // Attach ALL button click listeners via addEventListener()
+            addBtn.addEventListener('click', () => handleCalculation('add', addBtn));
+            subBtn.addEventListener('click', () => handleCalculation('subtract', subBtn));
+            mulBtn.addEventListener('click', () => handleCalculation('multiply', mulBtn));
+            divBtn.addEventListener('click', () => handleCalculation('divide', divBtn));
+            resetBtn.addEventListener('click', resetCalculator);
+            clearHistoryBtn.addEventListener('click', clearHistory);
+
+            // Swap first and second input values
+            swapBtn.addEventListener('click', () => {
+                const temp = num1Input.value;
+                num1Input.value = num2Input.value;
+                num2Input.value = temp;
+                clearInputErrors();
+            });
+
+            // Clear input error styling as soon as the user starts typing again
+            num1Input.addEventListener('input', () => num1Input.classList.remove('input-error'));
+            num2Input.addEventListener('input', () => num2Input.classList.remove('input-error'));
+
+            // Press Escape inside either input to reset the calculator
+            [num1Input, num2Input].forEach((inputEl) => {
+                inputEl.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape') {
+                        resetCalculator();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

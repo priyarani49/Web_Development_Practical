@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Guide: Kyoto, Japan</title>
+    <!-- Google Fonts: Cormorant Garamond (display serif) & Plus Jakarta Sans (crisp body copy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Design Tokens: Warm Japanese Editorial Palette */
+        :root {
+            --bg-washi: #FAF6EE;
+            --bg-surface: #FFFFFF;
+            --bg-warm: #F2EADD;
+            --vermilion: #C83E2B;
+            --vermilion-dark: #A02E1F;
+            --sage: #3A6B4C;
+            --sage-soft: #E9F2EC;
+            --gold: #C89B3C;
+            --gold-soft: #FCF4E2;
+            --indigo: #222E46;
+            --sakura: #F7DDE2;
+            --sakura-deep: #D98998;
+            --ink: #1F1B18;
+            --ink-muted: #5A534C;
+            --border-subtle: rgba(31, 27, 24, 0.11);
+            --shadow-soft: 0 14px 36px -14px rgba(31, 27, 24, 0.14);
+            --shadow-lift: 0 26px 52px -18px rgba(31, 27, 24, 0.24);
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+            --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Base Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-washi);
+            color: var(--ink);
+            line-height: 1.72;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Pause Motion Global State */
+        body.motion-paused *,
+        body.motion-paused *::before,
+        body.motion-paused *::after {
+            animation-play-state: paused !important;
+        }
+
+        /* 1. Top Reading Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3.5px;
+            background: linear-gradient(90deg, var(--vermilion), var(--gold));
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 300;
+            pointer-events: none;
+        }
+
+        /* 2. Sticky Glassmorphism Navigation */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 150;
+            background: rgba(250, 246, 238, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .site-nav.scrolled {
+            background: rgba(250, 246, 238, 0.9);
+            border-bottom-color: var(--border-subtle);
+            box-shadow: 0 8px 24px -18px rgba(31, 27, 24, 0.35);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--ink);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.45rem;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--vermilion);
+            box-shadow: 0 0 0 3px rgba(200, 62, 43, 0.18);
+        }
+
+        .nav-brand-jp {
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.25rem 0;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--vermilion);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vermilion);
+            transition: width 0.25s var(--ease-out);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-pill:hover {
+            background: #FFFFFF;
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .wishlist-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--vermilion);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        /* 3. Full-Width Layered Panoramic Hero */
+        .hero {
+            position: relative;
+            min-height: 640px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4.5rem 1.5rem 11rem;
+            background: linear-gradient(170deg, #171E30 0%, #222E46 38%, #4F354C 70%, #8E4A4B 92%, #D48D69 100%);
+            color: #FFFDF8;
+            overflow: hidden;
+        }
+
+        .hero-svg-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Live HTML5 Canvas Seasonal Particle System */
+        #seasonCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: heroFadeUp 0.9s var(--ease-out) forwards;
+        }
+        .hero-reveal.d1 { animation-delay: 0.08s; }
+        .hero-reveal.d2 { animation-delay: 0.2s; }
+        .hero-reveal.d3 { animation-delay: 0.34s; }
+        .hero-reveal.d4 { animation-delay: 0.46s; }
+        .hero-reveal.d5 { animation-delay: 0.58s; }
+
+        @keyframes heroFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.38rem 1.05rem;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(8px);
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #FDE9D8;
+            margin-bottom: 1.1rem;
+        }
+
+        .atmosphere-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #F7C2CC;
+            box-shadow: 0 0 10px #F7C2CC;
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3.4rem, 7.6vw, 5.8rem);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.65rem;
+            text-shadow: 0 12px 36px rgba(15, 18, 28, 0.42);
+        }
+
+        .hero h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+            font-weight: 400;
+            color: #FCE6E8;
+            margin-bottom: 1.55rem;
+            text-shadow: 0 4px 16px rgba(15, 18, 28, 0.35);
+        }
+
+        .hero-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-chip {
+            padding: 0.36rem 0.92rem;
+            border-radius: var(--radius-pill);
+            background: rgba(23, 30, 48, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #FFF7EE;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.82rem 1.7rem;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.94rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, background 0.22s ease;
+        }
+
+        .btn-primary {
+            background: var(--vermilion);
+            color: #FFFFFF;
+            box-shadow: 0 12px 28px -10px rgba(200, 62, 43, 0.72);
+        }
+
+        .btn-primary:hover {
+            background: var(--vermilion-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFFDF8;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(6px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateY(-2px);
+        }
+
+        /* Bouncing Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            color: var(--ink-muted);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 700;
+            animation: bounceY 2.1s ease-in-out infinite;
+        }
+
+        @keyframes bounceY {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 7px); }
+        }
+
+        /* Hero SVG Internal Animations */
+        .sun-halo {
+            transform-origin: 1080px 155px;
+            animation: haloPulse 5.5s ease-in-out infinite;
+        }
+        @keyframes haloPulse {
+            0%, 100% { transform: scale(1); opacity: 0.32; }
+            50% { transform: scale(1.16); opacity: 0.5; }
+        }
+
+        .cloud-drift-1 { animation: cloudMove 42s linear infinite; }
+        .cloud-drift-2 { animation: cloudMove 58s linear infinite reverse; }
+        @keyframes cloudMove {
+            0% { transform: translateX(-40px); }
+            50% { transform: translateX(65px); }
+            100% { transform: translateX(-40px); }
+        }
+
+        .crane-glide {
+            animation: craneFly 26s linear infinite;
+        }
+        @keyframes craneFly {
+            0% { transform: translate(-180px, 28px); opacity: 0; }
+            8% { opacity: 0.9; }
+            92% { opacity: 0.85; }
+            100% { transform: translate(1520px, -24px); opacity: 0; }
+        }
+
+        .branch-sway-left {
+            transform-origin: 0px 0px;
+            animation: swayGentle 6.5s ease-in-out infinite;
+        }
+        .branch-sway-right {
+            transform-origin: 1440px 0px;
+            animation: swayGentle 7.4s ease-in-out infinite reverse;
+        }
+        @keyframes swayGentle {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.8deg); }
+        }
+
+        /* Main Container */
+        .page-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+        }
+
+        /* Scroll-Reveal Expanding Gold HR Divider */
+        hr {
+            border: 0;
+            height: 1px;
+            max-width: 380px;
+            margin: 4.5rem auto;
+            background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+            position: relative;
+            overflow: visible;
+            transform: scaleX(0);
+            opacity: 0;
+            transition: transform 0.9s var(--ease-out), opacity 0.9s ease;
+        }
+
+        hr.in-view {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+
+        hr::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-washi);
+            color: var(--gold);
+            padding: 0 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 2.8rem;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--vermilion);
+            margin-bottom: 0.45rem;
+        }
+
+        h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.15rem, 4.2vw, 3rem);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+        }
+
+        .section-subtitle {
+            margin-top: 0.65rem;
+            color: var(--ink-muted);
+            font-size: 1rem;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About Kyoto: Asymmetric Prose + Stacked Animated Postcards */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .about-prose {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .editorial-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.9rem 2.1rem;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .editorial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--vermilion), var(--gold));
+        }
+
+        .editorial-card.secondary::before {
+            background: linear-gradient(90deg, var(--sage), var(--gold));
+        }
+
+        .editorial-card p {
+            font-size: 1.01rem;
+            color: var(--ink);
+        }
+
+        .editorial-card p strong {
+            color: var(--vermilion);
+            font-weight: 700;
+        }
+
+        .editorial-card p em {
+            color: var(--sage);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        mark {
+            background: var(--sakura);
+            color: #6B2330;
+            padding: 0.1rem 0.42rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .editorial-card p small {
+            display: block;
+            margin-top: 1.2rem;
+            padding: 0.9rem 1.1rem;
+            background: var(--gold-soft);
+            border-left: 3.5px solid var(--gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #4D3B1A;
+        }
+
+        .editorial-card p small strong {
+            color: #8A5D12;
+        }
+
+        /* Stacked Postcards Showcase */
+        .postcard-stack {
+            position: relative;
+            min-height: 410px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .postcard {
+            background: #FFFFFF;
+            padding: 0.7rem 0.7rem 1.1rem;
+            border-radius: 14px;
+            box-shadow: var(--shadow-lift);
+            border: 1px solid rgba(31, 27, 24, 0.08);
+            cursor: pointer;
+            transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease;
+        }
+
+        .postcard-media {
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #222;
+        }
+
+        .postcard-media svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .postcard-caption {
+            margin-top: 0.65rem;
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0.25rem;
+        }
+
+        .postcard-caption span {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .postcard-primary {
+            width: 88%;
+            position: relative;
+            z-index: 2;
+            transform: rotate(-2deg) translate(-12px, -18px);
+        }
+
+        .postcard-primary:hover {
+            transform: rotate(0deg) translate(-12px, -24px) scale(1.02);
+            z-index: 4;
+        }
+
+        .postcard-secondary {
+            width: 58%;
+            position: absolute;
+            right: 2px;
+            bottom: 4px;
+            z-index: 3;
+            transform: rotate(6deg);
+        }
+
+        .postcard-secondary:hover {
+            transform: rotate(0deg) translateY(-8px) scale(1.05);
+            z-index: 5;
+        }
+
+        /* Gion Lantern & Noren Animations */
+        .lantern-glow {
+            animation: lanternPulse 3.2s ease-in-out infinite;
+        }
+        .lantern-glow.alt {
+            animation-delay: 1.1s;
+        }
+        @keyframes lanternPulse {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+        .noren-sway {
+            transform-origin: center top;
+            animation: swayGentle 4.8s ease-in-out infinite;
+        }
+
+        /* Animated Count-Up Quick Facts Strip */
+        .facts-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+            margin-top: 2.5rem;
+        }
+
+        .fact-item {
+            background: var(--bg-warm);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.2rem;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .fact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .fact-value {
+            font-family: var(--font-serif);
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: var(--vermilion);
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+        }
+
+        .fact-label {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        /* Top 3 Places: Semantic <ul> Asymmetric Card Grid with 3D Tilt */
+        .places-grid {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.85rem;
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s var(--ease-out), box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .tilt-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0) 65%);
+            transform: translateX(-100%);
+            transition: transform 0.7s var(--ease-out);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .tilt-card:hover::after {
+            transform: translateX(100%);
+        }
+
+        .place-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .place-card:hover {
+            box-shadow: var(--shadow-lift);
+        }
+
+        .place-media {
+            position: relative;
+            aspect-ratio: 16 / 11;
+            overflow: hidden;
+            background: #222;
+            cursor: pointer;
+        }
+
+        .place-media svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 0.6s var(--ease-out);
+        }
+
+        .place-card:hover .place-media svg {
+            transform: scale(1.045);
+        }
+
+        .place-badge {
+            position: absolute;
+            top: 0.9rem;
+            left: 0.9rem;
+            padding: 0.28rem 0.74rem;
+            border-radius: var(--radius-pill);
+            background: rgba(31, 27, 24, 0.76);
+            color: #FFFDF8;
+            font-size: 0.73rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            backdrop-filter: blur(6px);
+            z-index: 4;
+        }
+
+        .save-btn {
+            position: absolute;
+            top: 0.82rem;
+            right: 0.82rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--ink-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .save-btn:hover {
+            transform: scale(1.1);
+            background: #FFFFFF;
+        }
+
+        .save-btn.saved {
+            background: var(--vermilion);
+            color: #FFFFFF;
+            border-color: var(--vermilion);
+        }
+
+        .save-btn.bouncing {
+            animation: heartBounce 0.45s var(--ease-out);
+        }
+
+        @keyframes heartBounce {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.38); }
+            65% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+
+        /* Sparkle Particle on Heart Click */
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 400;
+            animation: sparklePop 0.65s var(--ease-out) forwards;
+        }
+        @keyframes sparklePop {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+        }
+
+        .place-body {
+            padding: 1.45rem 1.55rem 1.65rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .place-desc {
+            font-size: 0.96rem;
+            color: var(--ink-muted);
+            line-height: 1.66;
+            margin-bottom: 1.15rem;
+        }
+
+        .place-desc strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+            line-height: 1.2;
+        }
+
+        .place-desc em {
+            color: var(--vermilion);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .place-tags {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .tag {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-pill);
+            background: var(--sage-soft);
+            color: var(--sage);
+        }
+
+        .tag.warm { background: var(--gold-soft); color: #8A5D12; }
+        .tag.blush { background: var(--sakura); color: #7A2B38; }
+
+        /* Artwork-Specific SVG Animations */
+        .sunbeam-shift {
+            animation: beamFade 6s ease-in-out infinite alternate;
+        }
+        @keyframes beamFade {
+            0% { opacity: 0.16; }
+            100% { opacity: 0.42; }
+        }
+
+        .bamboo-sway-1 { transform-origin: bottom center; animation: bambooMove 5.2s ease-in-out infinite; }
+        .bamboo-sway-2 { transform-origin: bottom center; animation: bambooMove 6.4s ease-in-out infinite reverse; }
+        .bamboo-sway-3 { transform-origin: bottom center; animation: bambooMove 7.1s ease-in-out infinite 0.8s; }
+        @keyframes bambooMove {
+            0%, 100% { transform: rotate(-0.8deg); }
+            50% { transform: rotate(1.1deg); }
+        }
+
+        .mote-float {
+            animation: moteDrift 7s ease-in-out infinite;
+        }
+        @keyframes moteDrift {
+            0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+            50% { transform: translate(12px, -18px); opacity: 0.95; }
+        }
+
+        .koi-swim-1 { animation: koiPath1 11s ease-in-out infinite; }
+        .koi-swim-2 { animation: koiPath2 14s ease-in-out infinite; }
+        @keyframes koiPath1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(90px, -12px) rotate(-6deg); }
+        }
+        @keyframes koiPath2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-80px, 10px) rotate(6deg); }
+        }
+
+        .ripple-wave {
+            animation: rippleShift 4.5s ease-in-out infinite alternate;
+        }
+        @keyframes rippleShift {
+            0% { transform: translateX(-8px); opacity: 0.25; }
+            100% { transform: translateX(10px); opacity: 0.55; }
+        }
+
+        .boat-glide {
+            animation: boatSail 18s linear infinite;
+        }
+        @keyframes boatSail {
+            0% { transform: translateX(-70px); }
+            100% { transform: translateX(460px); }
+        }
+
+        .steam-rise-1 { animation: steamUp 4.2s ease-in-out infinite; }
+        .steam-rise-2 { animation: steamUp 4.8s ease-in-out infinite 1.4s; }
+        .steam-rise-3 { animation: steamUp 5.4s ease-in-out infinite 2.5s; }
+        @keyframes steamUp {
+            0% { transform: translateY(12px); opacity: 0; }
+            35% { opacity: 0.65; }
+            100% { transform: translateY(-28px); opacity: 0; }
+        }
+
+        /* NEW: Postcards from Kyoto Filterable Gallery */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--ink-muted);
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--gold);
+            color: var(--ink);
+        }
+
+        .filter-btn.active {
+            background: var(--indigo);
+            color: #FFFDF8;
+            border-color: var(--indigo);
+            box-shadow: 0 8px 20px -8px rgba(34, 46, 70, 0.55);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.65rem;
+        }
+
+        .gallery-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+        }
+
+        .gallery-card:hover {
+            box-shadow: var(--shadow-lift);
+            border-color: rgba(200, 155, 60, 0.55);
+        }
+
+        .gallery-card.is-hidden {
+            display: none;
+        }
+
+        .gallery-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #222;
+        }
+
+        /* Ken Burns Gentle Continuous Slow Zoom */
+        .gallery-media svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            animation: kenBurns 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.07) translate(-1.2%, -1%); }
+        }
+
+        .gallery-body {
+            padding: 1.15rem 1.35rem 1.3rem;
+        }
+
+        .gallery-body h4 {
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-body p {
+            font-size: 0.87rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        /* Four Distinct Seasons Interactive Cards */
+        .atmosphere-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.38rem 1rem;
+            border-radius: var(--radius-pill);
+            background: var(--gold-soft);
+            border: 1px solid rgba(200, 155, 60, 0.35);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #6B4A10;
+        }
+
+        .seasons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.35rem;
+        }
+
+        .season-card {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-sans);
+            padding: 0;
+            transition: transform 0.28s var(--ease-out), border-color 0.25s ease, box-shadow 0.28s ease;
+        }
+
+        .season-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lift);
+        }
+
+        .season-card.active {
+            border-color: var(--vermilion);
+            box-shadow: 0 18px 36px -14px rgba(200, 62, 43, 0.35);
+        }
+
+        .season-art {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .season-art svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .season-content {
+            padding: 1.15rem 1.2rem 1.3rem;
+        }
+
+        .season-content h4 {
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.1rem;
+        }
+
+        .season-months {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.45rem;
+        }
+
+        .season-content p {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        /* Minimal Dark Charcoal Footer */
+        .site-footer {
+            background: #1B1917;
+            color: rgba(255, 253, 248, 0.84);
+            padding: 2.7rem 1.5rem;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.92rem;
+        }
+
+        .footer-inner a {
+            color: #F4C97A;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-inner a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.48rem 1.05rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFDF8 !important;
+            text-decoration: none !important;
+            font-size: 0.84rem;
+            transition: background 0.2s ease;
+        }
+
+        .back-to-top:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Full-Screen Animated Lightbox Slideshow */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 16, 15, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-dialog {
+            width: 100%;
+            max-width: 920px;
+            background: var(--bg-washi);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+            transform: scale(0.94) translateY(16px);
+            transition: transform 0.35s var(--ease-out);
+            position: relative;
+        }
+
+        .lightbox.open .lightbox-dialog {
+            transform: scale(1) translateY(0);
+        }
+
+        .lightbox-stage {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #1B1917;
+            overflow: hidden;
+        }
+
+        .lightbox-stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .lb-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(20, 18, 17, 0.72);
+            color: #FFFFFF;
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .lb-close:hover {
+            background: var(--vermilion);
+            transform: scale(1.06);
+        }
+
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(20, 18, 17, 0.65);
+            color: #FFFFFF;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s ease;
+        }
+
+        .lb-nav:hover { background: var(--vermilion); }
+        .lb-prev { left: 1rem; }
+        .lb-next { right: 1rem; }
+
+        .lightbox-info {
+            padding: 1.45rem 1.85rem 1.7rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .lb-meta {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .lb-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--vermilion);
+            margin-bottom: 0.25rem;
+        }
+
+        .lb-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+
+        .lb-desc {
+            font-size: 0.94rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .lb-tip {
+            font-size: 0.85rem;
+            color: #6B4A10;
+            background: var(--gold-soft);
+            display: inline-block;
+            padding: 0.28rem 0.7rem;
+            border-radius: 6px;
+        }
+
+        .lb-counter {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            background: var(--bg-warm);
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-pill);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--ink);
+            color: #FFFDF8;
+            padding: 0.8rem 1.3rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+            border-left: 4px solid var(--gold);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 450;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .about-layout { grid-template-columns: 1fr; }
+            .postcard-stack { min-height: 360px; }
+            .places-grid,
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .facts-row,
+            .seasons-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 680px) {
+            .nav-links { display: none; }
+            .hero { min-height: 540px; padding: 3.5rem 1.25rem 8.5rem; }
+            .places-grid,
+            .gallery-grid,
+            .facts-row,
+            .seasons-grid { grid-template-columns: 1fr; }
+            .postcard-primary { width: 94%; transform: rotate(-1.5deg) translate(0, -14px); }
+            .postcard-secondary { width: 64%; right: 0; bottom: 0; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+
+        /* Respect Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Purpose: This webpage provides basic travel information and highlights top attractions for tourists visiting Kyoto, Japan. -->
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Sticky Glassmorphism Navigation -->
+    <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <div class="nav-inner">
+            <a href="#top" class="nav-brand">
+                <span class="nav-brand-dot" aria-hidden="true"></span>
+                Kyoto Guide <span class="nav-brand-jp">· 京都</span>
+            </a>
+
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#places">Top 3</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#seasons">Seasons</a></li>
+                </ul>
+
+                <div class="nav-tools">
+                    <button type="button" class="nav-pill" id="wishlistNavBtn" title="Saved Places">
+                        <span aria-hidden="true">♥</span>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </button>
+                    <button type="button" class="nav-pill" id="motionToggleBtn" aria-pressed="false">
+                        <span id="motionToggleIcon" aria-hidden="true">⏸</span>
+                        <span id="motionToggleLabel">Pause Motion</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Width Layered Panoramic Hero -->
+    <header class="hero" id="hero">
+        <!-- Artwork 1: Painterly Multi-Layered Kyoto Hero Panorama SVG -->
+        <svg class="hero-svg-bg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#171E30"/>
+                    <stop offset="36%" stop-color="#283350"/>
+                    <stop offset="68%" stop-color="#693B52"/>
+                    <stop offset="88%" stop-color="#BD635A"/>
+                    <stop offset="100%" stop-color="#E7A97C"/>
+                </linearGradient>
+                <radialGradient id="sunDisc" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF7E6"/>
+                    <stop offset="60%" stop-color="#FAD4A5"/>
+                    <stop offset="100%" stop-color="#E69274" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="kamoRiver" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3C4663"/>
+                    <stop offset="45%" stop-color="#6D4B61"/>
+                    <stop offset="100%" stop-color="#232B3E"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Dusk-to-Dawn Sky -->
+            <rect width="1440" height="640" fill="url(#heroSky)"/>
+
+            <!-- Glowing Sun / Moon Orb & Halo -->
+            <g class="parallax-layer" data-depth="0.08">
+                <circle class="sun-halo" cx="1080" cy="155" r="145" fill="url(#sunDisc)"/>
+                <circle cx="1080" cy="155" r="56" fill="#FFF2D6" opacity="0.95"/>
+            </g>
+
+            <!-- Drifting Volumetric Clouds -->
+            <g class="cloud-drift-1" opacity="0.22" fill="#FBE5D6">
+                <ellipse cx="320" cy="150" rx="150" ry="22"/>
+                <ellipse cx="390" cy="140" rx="95" ry="18"/>
+                <ellipse cx="920" cy="215" rx="170" ry="20"/>
+            </g>
+            <g class="cloud-drift-2" opacity="0.18" fill="#F5CFD6">
+                <ellipse cx="640" cy="110" rx="130" ry="16"/>
+                <ellipse cx="1180" cy="260" rx="140" ry="19"/>
+            </g>
+
+            <!-- Gliding Crane Silhouettes -->
+            <g class="crane-glide" stroke="#1E1C28" stroke-width="2.5" fill="none" stroke-linecap="round">
+                <path d="M0 180 Q14 166 28 180 Q42 166 56 180"/>
+                <path d="M44 198 Q56 186 68 198 Q80 186 92 198"/>
+                <path d="M90 172 Q101 161 112 172 Q123 161 134 172"/>
+            </g>
+
+            <!-- Distant Misty Higashiyama Mountains -->
+            <g class="parallax-layer" data-depth="0.15">
+                <path d="M0 370 Q210 265 440 340 T940 285 T1440 350 L1440 640 L0 640 Z" fill="#2E2942" opacity="0.72"/>
+                <path d="M0 420 Q280 330 560 390 T1120 355 T1440 405 L1440 640 L0 640 Z" fill="#232033" opacity="0.88"/>
+            </g>
+
+            <!-- Yasaka Five-Story Pagoda Silhouette (Left) -->
+            <g class="parallax-layer" data-depth="0.24" transform="translate(165, 222)" fill="#181724">
+                <rect x="64" y="0" width="4" height="44"/>
+                <rect x="55" y="16" width="22" height="3"/><rect x="57" y="25" width="18" height="2.5"/>
+                <path d="M32 54 Q66 38 100 54 L108 58 L24 58 Z"/>
+                <rect x="44" y="58" width="44" height="18"/>
+                <path d="M26 84 Q66 66 106 84 L115 88 L17 88 Z"/>
+                <rect x="38" y="88" width="56" height="20"/>
+                <path d="M20 116 Q66 96 112 116 L122 120 L10 120 Z"/>
+                <rect x="33" y="120" width="66" height="22"/>
+                <path d="M14 150 Q66 128 118 150 L129 154 L3 154 Z"/>
+                <rect x="28" y="154" width="76" height="24"/>
+                <path d="M6 186 Q66 164 126 186 L138 190 L-6 190 Z"/>
+                <rect x="22" y="190" width="88" height="48"/>
+                <!-- Warm glowing window lights -->
+                <rect x="56" y="128" width="20" height="8" fill="#F2B86B" opacity="0.72"/>
+                <rect x="52" y="162" width="28" height="9" fill="#F2B86B" opacity="0.65"/>
+            </g>
+
+            <!-- Vermilion Torii Silhouette (Right) -->
+            <g class="parallax-layer" data-depth="0.26" transform="translate(1110, 322)">
+                <path d="M-12 6 Q68 -8 148 6 L144 18 Q68 6 -8 18 Z" fill="#C83E2B"/>
+                <path d="M-15 4 Q68 -10 151 4 L149 9 Q68 -5 -13 9 Z" fill="#181724"/>
+                <rect x="4" y="30" width="128" height="10" fill="#C83E2B"/>
+                <rect x="60" y="11" width="16" height="22" fill="#181724"/>
+                <rect x="24" y="14" width="13" height="128" fill="#C83E2B"/>
+                <rect x="99" y="14" width="13" height="128" fill="#C83E2B"/>
+            </g>
+
+            <!-- Sweeping Kamo River with Shimmering Reflections -->
+            <path d="M0 495 Q420 462 820 490 T1440 475 L1440 640 L0 640 Z" fill="url(#kamoRiver)"/>
+            <g stroke="#F8D29B" stroke-width="2" opacity="0.34" class="ripple-wave">
+                <line x1="990" y1="510" x2="1160" y2="510"/>
+                <line x1="1020" y1="530" x2="1135" y2="530"/>
+                <line x1="1045" y1="550" x2="1115" y2="550"/>
+            </g>
+
+            <!-- Corner Swaying Cherry Blossom Branches -->
+            <g class="branch-sway-left">
+                <path d="M-10 20 Q95 75 190 120 Q230 140 280 128" stroke="#362426" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <circle cx="95" cy="70" r="22" fill="#F4C4CF" opacity="0.85"/>
+                <circle cx="145" cy="95" r="26" fill="#FAD7DF" opacity="0.9"/>
+                <circle cx="205" cy="118" r="24" fill="#F0B1BF" opacity="0.86"/>
+                <circle cx="255" cy="126" r="18" fill="#FCE4EA" opacity="0.9"/>
+                <circle cx="60" cy="40" r="24" fill="#F6CDD6" opacity="0.8"/>
+            </g>
+            <g class="branch-sway-right">
+                <path d="M1450 25 Q1340 85 1240 130 Q1195 148 1150 138" stroke="#362426" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <circle cx="1340" cy="80" r="24" fill="#F4C4CF" opacity="0.86"/>
+                <circle cx="1285" cy="108" r="26" fill="#FAD7DF" opacity="0.9"/>
+                <circle cx="1225" cy="128" r="22" fill="#F0B1BF" opacity="0.85"/>
+                <circle cx="1175" cy="136" r="17" fill="#FCE4EA" opacity="0.88"/>
+            </g>
+
+            <!-- Bottom Washi Paper Wave Transition -->
+            <path d="M0 582 Q360 554 720 582 T1440 572 L1440 640 L0 640 Z" fill="#FAF6EE"/>
+        </svg>
+
+        <!-- Live Canvas Seasonal Particle Overlay -->
+        <canvas id="seasonCanvas" aria-hidden="true"></canvas>
+
+        <!-- Hero Headline & Controls -->
+        <div class="hero-content">
+            <div class="hero-eyebrow hero-reveal d1">
+                <span class="atmosphere-dot" id="atmosphereDot" aria-hidden="true"></span>
+                <span id="heroAtmosphereText">Atmosphere: Spring Sakura</span>
+            </div>
+            <h1 class="hero-reveal d2">Kyoto, Japan</h1>
+            <h3 class="hero-reveal d3"><em>The Cultural Heart of Japan</em></h3>
+
+            <div class="hero-chips hero-reveal d4">
+                <span class="hero-chip">1,000+ Years of Heritage</span>
+                <span class="hero-chip">2,000+ Shrines &amp; Temples</span>
+                <span class="hero-chip">17 UNESCO Sites</span>
+            </div>
+
+            <div class="hero-actions hero-reveal d5">
+                <a href="#places" class="btn btn-primary">Explore Top 3 Places</a>
+                <a href="#gallery" class="btn btn-secondary">View Postcard Gallery</a>
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About Kyoto">
+            <span>Scroll</span>
+            <span aria-hidden="true">↓</span>
+        </a>
+    </header>
+
+    <main class="page-main">
+        <hr>
+
+        <!-- About Kyoto Section -->
+        <section id="about" aria-labelledby="about-heading">
+            <div class="section-header reveal">
+                <span class="section-kicker">Imperial Heritage</span>
+                <h2 id="about-heading">About Kyoto</h2>
+                <p class="section-subtitle">A timeless sanctuary where wooden teahouses, glowing lanterns, and mountain shrines shape every street.</p>
+            </div>
+
+            <div class="about-layout">
+                <!-- Exact Two Required Descriptive Paragraphs -->
+                <div class="about-prose reveal">
+                    <article class="editorial-card">
+                        <p>
+                            <strong>Kyoto</strong>, once the imperial capital of Japan for over a thousand years, is renowned for its
+                            <em>preserved traditional architecture</em>, serene Zen gardens, and centuries-old Shinto shrines.
+                            The city blends historic charm with modern convenience, offering travelers a direct look into classical
+                            Japanese heritage.<br>
+                            Visitors frequently walk through the historic Gion district to admire wooden townhouses and experience
+                            authentic tea ceremonies.
+                        </p>
+                    </article>
+
+                    <article class="editorial-card secondary">
+                        <p>
+                            Each season gives Kyoto a distinct atmosphere, from <mark>cherry blossoms in spring</mark> to vibrant red
+                            maple leaves in autumn. Whether you are exploring quiet mountain temples or tasting matcha delicacies at
+                            Nishiki Market, the city offers a rich cultural experience.<br>
+                            <small><strong>Tip:</strong> Visit between March–May or October–November for mild weather and peak scenery.</small>
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Stacked Animated Postcard Showcase (2 Rich SVG Artworks) -->
+                <div class="postcard-stack reveal">
+                    <!-- Artwork 2: Gion Hanamikoji Wooden Machiya Street -->
+                    <figure class="postcard postcard-primary lightbox-trigger"
+                            data-lb-title="Gion Hanamikoji Street"
+                            data-lb-tag="Historic District"
+                            data-lb-desc="Twilight stroll past preserved wooden machiya townhouses, swaying indigo noren curtains, and warmly glowing chochin paper lanterns."
+                            data-lb-tip="Visit just after sunset for quiet lantern-lit reflections along the stone alleyways.">
+                        <div class="postcard-media">
+                            <svg viewBox="0 0 420 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gion Hanamikoji wooden street at dusk">
+                                <defs>
+                                    <linearGradient id="gionSky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1D2740"/>
+                                        <stop offset="100%" stop-color="#4A3B54"/>
+                                    </linearGradient>
+                                    <linearGradient id="gionStreet" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#2B2733"/>
+                                        <stop offset="100%" stop-color="#1A171F"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="420" height="315" fill="url(#gionSky)"/>
+                                <!-- Wet Cobblestone Street -->
+                                <path d="M0 315 L165 160 L255 160 L420 315 Z" fill="url(#gionStreet)"/>
+                                <!-- Left Machiya Townhouse -->
+                                <polygon points="0,35 168,145 168,260 0,315" fill="#3B2B24"/>
+                                <polygon points="0,120 168,175 168,184 0,138" fill="#211815"/>
+                                <!-- Right Machiya Townhouse -->
+                                <polygon points="420,35 252,145 252,260 420,315" fill="#34251F"/>
+                                <polygon points="420,120 252,175 252,184 420,138" fill="#211815"/>
+                                <!-- Indigo Noren Curtains Swaying -->
+                                <g class="noren-sway">
+                                    <rect x="38" y="168" width="44" height="28" rx="2" fill="#25385A"/>
+                                    <line x1="52" y1="168" x2="52" y2="196" stroke="#18243A" stroke-width="2"/>
+                                    <line x1="68" y1="168" x2="68" y2="196" stroke="#18243A" stroke-width="2"/>
+                                </g>
+                                <!-- Warm Glowing Chochin Lanterns -->
+                                <g class="lantern-glow">
+                                    <ellipse cx="95" cy="148" rx="13" ry="18" fill="#E84B35"/>
+                                    <ellipse cx="95" cy="148" rx="7" ry="11" fill="#FFD384" opacity="0.65"/>
+                                    <ellipse cx="145" cy="162" rx="8" ry="11" fill="#F2B85B"/>
+                                </g>
+                                <g class="lantern-glow alt">
+                                    <ellipse cx="325" cy="148" rx="13" ry="18" fill="#E84B35"/>
+                                    <ellipse cx="325" cy="148" rx="7" ry="11" fill="#FFD384" opacity="0.65"/>
+                                    <ellipse cx="278" cy="162" rx="8" ry="11" fill="#F2B85B"/>
+                                </g>
+                                <!-- Soft Wet-Cobblestone Reflections -->
+                                <ellipse cx="115" cy="285" rx="28" ry="7" fill="#E87A54" opacity="0.32"/>
+                                <ellipse cx="305" cy="285" rx="28" ry="7" fill="#E87A54" opacity="0.32"/>
+                                <ellipse cx="210" cy="255" rx="45" ry="9" fill="#F2B85B" opacity="0.18"/>
+                            </svg>
+                        </div>
+                        <figcaption class="postcard-caption">Gion Hanamikoji <span>Dusk Walk</span></figcaption>
+                    </figure>
+
+                    <!-- Artwork 3: Uji Matcha & Wagashi Corner Card -->
+                    <figure class="postcard postcard-secondary lightbox-trigger"
+                            data-lb-title="Uji Matcha &amp; Sakura Wagashi"
+                            data-lb-tag="Culinary Tradition"
+                            data-lb-desc="Vibrant ceremonial Uji matcha paired with delicate hand-sculpted sakura wagashi sweets served in a quiet Kyoto teahouse."
+                            data-lb-tip="Pair unsweetened matcha with seasonal wagashi to balance the rich umami notes.">
+                        <div class="postcard-media">
+                            <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ceramic bowl of Uji matcha and sakura wagashi">
+                                <rect width="320" height="240" fill="#EADEC9"/>
+                                <!-- Wooden Tray -->
+                                <rect x="24" y="138" width="272" height="72" rx="12" fill="#8B684C"/>
+                                <rect x="24" y="138" width="272" height="14" rx="6" fill="#A67E5E"/>
+                                <!-- Ceramic Chawan Bowl -->
+                                <path d="M58 132 Q62 186 118 186 Q174 186 178 132 Z" fill="#2A2726"/>
+                                <ellipse cx="118" cy="132" rx="60" ry="18" fill="#464240"/>
+                                <ellipse cx="118" cy="134" rx="52" ry="14" fill="#5D9255"/>
+                                <ellipse cx="110" cy="133" rx="22" ry="5" fill="#90C37C" opacity="0.7"/>
+                                <!-- Delicate Pink Sakura Wagashi -->
+                                <ellipse cx="235" cy="162" rx="34" ry="14" fill="#FFFFFF"/>
+                                <circle cx="235" cy="150" r="16" fill="#F2AEBE"/>
+                                <circle cx="235" cy="150" r="5" fill="#FCE6AC"/>
+                                <!-- Soft Steam -->
+                                <g stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7">
+                                    <path class="steam-rise-1" d="M102 108 Q94 88 106 70"/>
+                                    <path class="steam-rise-2" d="M128 104 Q138 84 126 66"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <figcaption class="postcard-caption">Uji Matcha <span>Teahouse</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Animated Count-Up Quick Facts Strip -->
+            <div class="facts-row reveal" aria-label="Kyoto Quick Facts">
+                <div class="fact-item">
+                    <div class="fact-value" data-count="1000" data-suffix="+">1,000+</div>
+                    <div class="fact-label">Years as Imperial Capital</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-value" data-count="2000" data-suffix="+">2,000+</div>
+                    <div class="fact-label">Temples &amp; Shrines</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-value" data-count="17" data-suffix="">17</div>
+                    <div class="fact-label">UNESCO Heritage Sites</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-value" data-count="4" data-suffix="">4</div>
+                    <div class="fact-label">Distinct Seasons</div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Top 3 Places to Visit (Preserving Semantic <ul> / <li>) -->
+        <section id="places" aria-labelledby="places-heading">
+            <div class="section-header reveal">
+                <span class="section-kicker">Curated Itinerary</span>
+                <h2 id="places-heading">Top 3 Places to Visit</h2>
+                <p class="section-subtitle">Click any postcard to inspect it in full-screen lightbox view, or tap the heart to save it to your wishlist.</p>
+            </div>
+
+            <ul class="places-grid">
+                <!-- Artwork 4: Fushimi Inari Taisha -->
+                <li class="place-card tilt-card reveal">
+                    <div class="place-media lightbox-trigger"
+                         data-lb-title="Fushimi Inari Taisha"
+                         data-lb-tag="01 · Iconic Shinto Shrine"
+                         data-lb-desc="Thousands of vibrant vermilion Senbon Torii gates wind up the sacred forested slopes of Mount Inari, casting dramatic shadows at dawn."
+                         data-lb-tip="Arrive before 7:30 AM for peaceful golden-hour light through the gates.">
+                        <span class="place-badge">01 · Shrine</span>
+                        <button type="button" class="save-btn" aria-label="Save Fushimi Inari Taisha" data-place="Fushimi Inari Taisha">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fushimi Inari Taisha vermilion torii gates tunnel with sunbeams">
+                            <defs>
+                                <linearGradient id="inariForest" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#1E352A"/>
+                                    <stop offset="100%" stop-color="#F6D5A8"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="420" height="290" fill="url(#inariForest)"/>
+                            <!-- Stone Stairs -->
+                            <path d="M0 290 L185 128 L235 128 L420 290 Z" fill="#C4B6A6"/>
+                            <g stroke="#8E8173" stroke-width="2" opacity="0.55">
+                                <line x1="115" y1="220" x2="305" y2="220"/>
+                                <line x1="145" y1="190" x2="275" y2="190"/>
+                                <line x1="168" y1="164" x2="252" y2="164"/>
+                            </g>
+                            <!-- Receding Senbon Torii Tunnel -->
+                            <g fill="#9E2B21"><rect x="182" y="118" width="6" height="58"/><rect x="232" y="118" width="6" height="58"/><rect x="176" y="115" width="68" height="7"/></g>
+                            <g fill="#B33428"><rect x="158" y="96" width="10" height="106"/><rect x="252" y="96" width="10" height="106"/><rect x="148" y="92" width="124" height="10"/></g>
+                            <g fill="#C83E2B"><rect x="126" y="68" width="14" height="162"/><rect x="280" y="68" width="14" height="162"/><rect x="112" y="62" width="196" height="14"/></g>
+                            <g fill="#D64835"><rect x="80" y="34" width="20" height="236"/><rect x="320" y="34" width="20" height="236"/><rect x="62" y="26" width="296" height="18"/></g>
+                            <path d="M50 20 Q210 2 370 20 L366 34 Q210 18 54 34 Z" fill="#211B19"/>
+                            <!-- Animated Diagonal Volumetric Sunbeams -->
+                            <polygon class="sunbeam-shift" points="70,0 135,0 265,290 175,290" fill="#FFECC8"/>
+                            <polygon class="sunbeam-shift" points="210,0 250,0 375,290 315,290" fill="#FFECC8" style="animation-delay: 2s;"/>
+                            <!-- Stone Lantern -->
+                            <g transform="translate(36, 200)">
+                                <rect x="10" y="24" width="16" height="36" fill="#7D7A74"/>
+                                <rect x="6" y="12" width="24" height="14" fill="#9E9A92"/>
+                                <rect x="13" y="15" width="10" height="8" fill="#FFD177" class="lantern-glow"/>
+                                <path d="M2 12 L18 0 L34 12 Z" fill="#68645E"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="place-body">
+                        <div class="place-desc">
+                            <strong>Fushimi Inari Taisha</strong> — Famous for thousands of vermilion <em>torii</em> gates winding up Mount Inari.
+                        </div>
+                        <div class="place-tags">
+                            <span class="tag warm">Sunrise Hike</span>
+                            <span class="tag blush">Free Entry</span>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Artwork 5: Arashiyama Bamboo Grove -->
+                <li class="place-card tilt-card reveal" style="transition-delay: 0.08s;">
+                    <div class="place-media lightbox-trigger"
+                         data-lb-title="Arashiyama Bamboo Grove"
+                         data-lb-tag="02 · Tranquil Forest"
+                         data-lb-desc="Towering emerald and sunlit-lime bamboo stalks sway gently in the breeze along a quiet stone path on Kyoto's western edge."
+                         data-lb-tip="Stand still for a moment — the soft rustling bamboo is officially recognized as one of Japan's 100 Soundscapes.">
+                        <span class="place-badge">02 · Nature</span>
+                        <button type="button" class="save-btn" aria-label="Save Arashiyama Bamboo Grove" data-place="Arashiyama Bamboo Grove">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arashiyama Bamboo Grove with swaying bamboo stalks">
+                            <defs>
+                                <linearGradient id="bambooSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#DAEBC0"/>
+                                    <stop offset="100%" stop-color="#2D523C"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="420" height="290" fill="url(#bambooSky)"/>
+                            <polygon points="165,0 245,0 320,290 105,290" fill="#F6FAD8" opacity="0.3"/>
+                            <!-- Winding Stone Footpath -->
+                            <path d="M130 290 Q195 190 198 110 L226 110 Q235 190 295 290 Z" fill="#D8CEBC"/>
+                            <!-- Swaying Layered Bamboo Stalks -->
+                            <g class="bamboo-sway-1">
+                                <rect x="16" y="-10" width="18" height="310" fill="#244030"/>
+                                <rect x="86" y="-10" width="20" height="310" fill="#2F543D"/>
+                                <rect x="336" y="-10" width="16" height="310" fill="#2F543D"/>
+                            </g>
+                            <g class="bamboo-sway-2">
+                                <rect x="50" y="-10" width="13" height="310" fill="#467554"/>
+                                <rect x="278" y="-10" width="12" height="310" fill="#5C8D64"/>
+                                <rect x="376" y="-10" width="20" height="310" fill="#244030"/>
+                            </g>
+                            <g class="bamboo-sway-3">
+                                <rect x="122" y="-10" width="11" height="310" fill="#63966A"/>
+                                <rect x="308" y="-10" width="14" height="310" fill="#3A6B4C"/>
+                            </g>
+                            <!-- Floating Golden Mist Motes -->
+                            <circle class="mote-float" cx="185" cy="145" r="3.5" fill="#FFF7C2"/>
+                            <circle class="mote-float" cx="240" cy="110" r="2.5" fill="#FFF7C2" style="animation-delay: 1.8s;"/>
+                            <circle class="mote-float" cx="155" cy="195" r="3" fill="#FFF7C2" style="animation-delay: 3.1s;"/>
+                        </svg>
+                    </div>
+                    <div class="place-body">
+                        <div class="place-desc">
+                            <strong>Arashiyama Bamboo Grove</strong> — A tranquil footpath framed by towering green bamboo stalks on the city's western edge.
+                        </div>
+                        <div class="place-tags">
+                            <span class="tag">Early Morning</span>
+                            <span class="tag warm">Scenic Walk</span>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Artwork 6: Kinkaku-ji (Golden Pavilion) -->
+                <li class="place-card tilt-card reveal" style="transition-delay: 0.16s;">
+                    <div class="place-media lightbox-trigger"
+                         data-lb-title="Kinkaku-ji (Golden Pavilion)"
+                         data-lb-tag="03 · UNESCO Zen Temple"
+                         data-lb-desc="A shimmering three-tiered Zen pavilion coated in real gold leaf, mirrored perfectly in Kyoko-chi Pond as colorful koi drift below."
+                         data-lb-tip="Late afternoon sunlight makes the gold leaf glow brilliantly against the pines.">
+                        <span class="place-badge">03 · Temple</span>
+                        <button type="button" class="save-btn" aria-label="Save Kinkaku-ji (Golden Pavilion)" data-place="Kinkaku-ji (Golden Pavilion)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kinkaku-ji Golden Pavilion with swimming koi fish">
+                            <defs>
+                                <linearGradient id="kinkakuSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#7EA2B8"/>
+                                    <stop offset="100%" stop-color="#F8E5C5"/>
+                                </linearGradient>
+                                <linearGradient id="pondWater" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#4A6B69"/>
+                                    <stop offset="100%" stop-color="#1E3035"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="420" height="290" fill="url(#kinkakuSky)"/>
+                            <ellipse cx="75" cy="168" rx="100" ry="52" fill="#3A6B4C"/>
+                            <ellipse cx="348" cy="170" rx="100" ry="50" fill="#2A5039"/>
+                            <rect y="176" width="420" height="114" fill="url(#pondWater)"/>
+                            <!-- Three-Tiered Gold-Leaf Pavilion -->
+                            <g transform="translate(128, 60)">
+                                <rect x="80" y="-2" width="4" height="16" fill="#C89B3C"/>
+                                <path d="M40 30 Q82 14 124 30 Z" fill="#4A3C31"/>
+                                <rect x="52" y="30" width="60" height="26" fill="#E8B954"/>
+                                <path d="M22 64 Q82 44 142 64 Z" fill="#4A3C31"/>
+                                <rect x="38" y="64" width="88" height="28" fill="#D9A33A"/>
+                                <path d="M6 100 Q82 78 158 100 Z" fill="#3A2F27"/>
+                                <rect x="24" y="100" width="116" height="18" fill="#C89B3C"/>
+                            </g>
+                            <!-- Shimmering Reflection -->
+                            <g transform="translate(128, 184)" opacity="0.34">
+                                <rect x="24" y="0" width="116" height="18" fill="#F2C867"/>
+                                <rect x="38" y="22" width="88" height="22" fill="#E8B954"/>
+                                <rect x="52" y="48" width="60" height="18" fill="#D9A33A"/>
+                            </g>
+                            <g stroke="#FFF6DF" stroke-width="1.5" class="ripple-wave">
+                                <line x1="125" y1="210" x2="295" y2="210"/>
+                                <line x1="155" y1="232" x2="265" y2="232"/>
+                            </g>
+                            <!-- Swimming Red & White Koi Fish -->
+                            <g class="koi-swim-1" transform="translate(90, 245)">
+                                <ellipse cx="0" cy="0" rx="10" ry="3.8" fill="#FFFFFF"/>
+                                <circle cx="4" cy="0" r="3" fill="#D94532"/>
+                            </g>
+                            <g class="koi-swim-2" transform="translate(310, 260)">
+                                <ellipse cx="0" cy="0" rx="9" ry="3.4" fill="#D94532"/>
+                                <circle cx="-3" cy="0" r="2.4" fill="#FFFFFF"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="place-body">
+                        <div class="place-desc">
+                            <strong>Kinkaku-ji (Golden Pavilion)</strong> — A Zen Buddhist temple covered in gold leaf overlooking a reflective pond.
+                        </div>
+                        <div class="place-tags">
+                            <span class="tag warm">UNESCO Site</span>
+                            <span class="tag">Zen Garden</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- NEW: Postcards from Kyoto Interactive Gallery (6 Brand-New Scenic SVG Artworks) -->
+        <section id="gallery" aria-labelledby="gallery-heading">
+            <div class="section-header reveal">
+                <span class="section-kicker">Visual Journal</span>
+                <h2 id="gallery-heading">Postcards from Kyoto</h2>
+                <p class="section-subtitle">Browse illustrated moments across shrines, rivers, tea houses, and lantern-lit markets.</p>
+            </div>
+
+            <div class="filter-bar reveal" role="tablist" aria-label="Filter Kyoto postcards">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="shrines">Shrines &amp; Temples</button>
+                <button type="button" class="filter-btn" data-filter="nature">Nature</button>
+                <button type="button" class="filter-btn" data-filter="culture">Culture &amp; Food</button>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Artwork 7: Togetsukyo Bridge -->
+                <article class="gallery-card tilt-card reveal lightbox-trigger" data-category="nature"
+                         data-lb-title="Togetsukyo Bridge"
+                         data-lb-tag="Nature · Arashiyama"
+                         data-lb-desc="Classic wooden arched bridge spanning the Katsura River beneath autumn-tinted forested hills."
+                         data-lb-tip="Rent a wooden rowboat upstream for a serene view back toward the bridge.">
+                    <div class="gallery-media">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Togetsukyo Bridge over Katsura River">
+                            <rect width="400" height="250" fill="#F2E2CC"/>
+                            <path d="M0 140 Q110 60 220 115 T400 95 L400 175 L0 175 Z" fill="#B64B33"/>
+                            <path d="M0 150 Q120 95 250 135 T400 115 L400 175 L0 175 Z" fill="#3A6B4C" opacity="0.72"/>
+                            <rect y="168" width="400" height="82" fill="#4B7B8C"/>
+                            <!-- Wooden Bridge -->
+                            <path d="M0 165 Q200 138 400 165 L400 176 Q200 150 0 176 Z" fill="#7D5236"/>
+                            <g fill="#5C3B26">
+                                <rect x="70" y="162" width="8" height="24"/><rect x="150" y="156" width="8" height="30"/>
+                                <rect x="235" y="156" width="8" height="30"/><rect x="315" y="162" width="8" height="24"/>
+                            </g>
+                            <!-- Gliding Riverboat -->
+                            <g class="boat-glide" transform="translate(0, 212)">
+                                <path d="M0 0 Q18 10 36 0 L32 -4 L4 -4 Z" fill="#4A3222"/>
+                                <rect x="14" y="-12" width="8" height="8" fill="#E8DCC8"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gallery-body">
+                        <h4>Togetsukyo Bridge</h4>
+                        <p>Arched timber bridge beneath autumn hills and drifting riverboats.</p>
+                    </div>
+                </article>
+
+                <!-- Artwork 8: Kiyomizu-dera Stage -->
+                <article class="gallery-card tilt-card reveal lightbox-trigger" data-category="shrines"
+                         data-lb-title="Kiyomizu-dera Stage"
+                         data-lb-tag="Shrines &amp; Temples · Higashiyama"
+                         data-lb-desc="Iconic wooden temple stage jutting out over misty sunset valleys framed by crimson maples."
+                         data-lb-tip="Built completely without nails, the stage offers Kyoto's finest sunset panorama.">
+                    <div class="gallery-media">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kiyomizu-dera wooden stage overlooking sunset valley">
+                            <defs>
+                                <linearGradient id="kiyoSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#353E5B"/>
+                                    <stop offset="65%" stop-color="#D9785F"/>
+                                    <stop offset="100%" stop-color="#F7C98B"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="250" fill="url(#kiyoSky)"/>
+                            <path d="M0 175 Q140 120 260 165 T400 140 L400 250 L0 250 Z" fill="#5A3333" opacity="0.7"/>
+                            <!-- Wooden Stage & Pillars -->
+                            <g transform="translate(80, 68)">
+                                <path d="M0 32 Q120 2 240 32 L250 40 L-10 40 Z" fill="#2A201D"/>
+                                <rect x="20" y="40" width="200" height="46" fill="#C83E2B"/>
+                                <rect x="0" y="86" width="240" height="10" fill="#5A3C2B"/>
+                                <g fill="#422B1E">
+                                    <rect x="25" y="96" width="8" height="90"/><rect x="75" y="96" width="8" height="90"/>
+                                    <rect x="125" y="96" width="8" height="90"/><rect x="175" y="96" width="8" height="90"/>
+                                    <rect x="215" y="96" width="8" height="90"/>
+                                </g>
+                            </g>
+                            <!-- Layered Golden Clouds -->
+                            <ellipse class="cloud-drift-1" cx="140" cy="195" rx="95" ry="16" fill="#FDE5C2" opacity="0.45"/>
+                        </svg>
+                    </div>
+                    <div class="gallery-body">
+                        <h4>Kiyomizu-dera Stage</h4>
+                        <p>Elevated hillside veranda overlooking glowing sunset valleys.</p>
+                    </div>
+                </article>
+
+                <!-- Artwork 9: Philosopher's Path -->
+                <article class="gallery-card tilt-card reveal lightbox-trigger" data-category="nature"
+                         data-lb-title="Philosopher's Path"
+                         data-lb-tag="Nature · Sakyo Ward"
+                         data-lb-desc="Peaceful stone canal lined with hundreds of arching pink cherry blossom trees connecting Ginkaku-ji and Nanzen-ji."
+                         data-lb-tip="Drop into one of the tiny canal-side cafes for handmade iced matcha.">
+                    <div class="gallery-media">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Philosopher's Path canal under sakura trees">
+                            <rect width="400" height="250" fill="#FCEBF0"/>
+                            <!-- Canal Water -->
+                            <path d="M120 250 L185 100 L225 100 L290 250 Z" fill="#6D9CB5"/>
+                            <!-- Stone Paths -->
+                            <polygon points="0,250 185,100 120,250" fill="#D4C9BC"/>
+                            <polygon points="400,250 225,100 290,250" fill="#D4C9BC"/>
+                            <!-- Arching Sakura Canopies -->
+                            <g opacity="0.95">
+                                <circle cx="55" cy="70" r="65" fill="#F2B4C2"/>
+                                <circle cx="135" cy="45" r="52" fill="#FAD4DD"/>
+                                <circle cx="345" cy="70" r="65" fill="#F2B4C2"/>
+                                <circle cx="265" cy="45" r="52" fill="#FAD4DD"/>
+                            </g>
+                            <g stroke="#FFFFFF" stroke-width="2" class="ripple-wave" opacity="0.5">
+                                <line x1="165" y1="185" x2="235" y2="185"/>
+                                <line x1="145" y1="220" x2="255" y2="220"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gallery-body">
+                        <h4>Philosopher's Path</h4>
+                        <p>Stone canal walk beneath arching pink cherry blossom canopies.</p>
+                    </div>
+                </article>
+
+                <!-- Artwork 10: Matcha Tea Ceremony -->
+                <article class="gallery-card tilt-card reveal lightbox-trigger" data-category="culture"
+                         data-lb-title="Matcha Tea Ceremony"
+                         data-lb-tag="Culture &amp; Food · Uji &amp; Gion"
+                         data-lb-desc="Dark handcrafted ceramic chawan bowl filled with frothy jade matcha, bamboo chasen whisk, and delicate wagashi sweet."
+                         data-lb-tip="Turn the decorated front of the tea bowl twice clockwise before sipping.">
+                    <div class="gallery-media">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matcha tea ceremony with rising steam">
+                            <rect width="400" height="250" fill="#EFE4D2"/>
+                            <rect y="162" width="400" height="88" fill="#8D694D"/>
+                            <!-- Chawan Bowl -->
+                            <path d="M90 128 Q96 200 175 200 Q254 200 260 128 Z" fill="#2A2625"/>
+                            <ellipse cx="175" cy="128" rx="85" ry="24" fill="#46403E"/>
+                            <ellipse cx="175" cy="130" rx="74" ry="18" fill="#528A4B"/>
+                            <ellipse cx="165" cy="129" rx="34" ry="7" fill="#8AC27A" opacity="0.72"/>
+                            <!-- Wagashi Dish -->
+                            <ellipse cx="315" cy="176" rx="45" ry="16" fill="#FFFFFF"/>
+                            <circle cx="315" cy="164" r="17" fill="#F2AEBE"/>
+                            <!-- Animated Wispy Steam -->
+                            <g stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round">
+                                <path class="steam-rise-1" d="M148 104 Q138 78 152 54"/>
+                                <path class="steam-rise-2" d="M178 98 Q190 70 174 46"/>
+                                <path class="steam-rise-3" d="M206 106 Q196 82 212 58"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gallery-body">
+                        <h4>Matcha Tea Ceremony</h4>
+                        <p>Frothy jade matcha, bamboo whisk, and wispy rising steam.</p>
+                    </div>
+                </article>
+
+                <!-- Artwork 11: Nishiki Market Lanterns -->
+                <article class="gallery-card tilt-card reveal lightbox-trigger" data-category="culture"
+                         data-lb-title="Nishiki Market Lanterns"
+                         data-lb-tag="Culture &amp; Food · Downtown Kyoto"
+                         data-lb-desc="Kyoto's lively 400-year-old covered market filled with glowing paper lanterns, pickled delicacies, and matcha sweets."
+                         data-lb-tip="Sample yuba (tofu skin), black sesame ice cream, and freshly grilled skewers.">
+                    <div class="gallery-media">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nishiki Market glowing paper lanterns">
+                            <rect width="400" height="250" fill="#2A2126"/>
+                            <polygon points="0,0 400,0 280,100 120,100" fill="#1C1519"/>
+                            <rect y="185" width="400" height="65" fill="#3E322D"/>
+                            <!-- Hanging Glowing Lanterns -->
+                            <g class="lantern-glow">
+                                <ellipse cx="80" cy="95" rx="22" ry="30" fill="#D94330"/>
+                                <ellipse cx="160" cy="115" rx="18" ry="25" fill="#F2B85B"/>
+                                <ellipse cx="240" cy="115" rx="18" ry="25" fill="#F7E4C4"/>
+                                <ellipse cx="320" cy="95" rx="22" ry="30" fill="#D94330"/>
+                            </g>
+                            <g class="noren-sway">
+                                <rect x="40" y="135" width="60" height="38" fill="#24385A"/>
+                                <rect x="300" y="135" width="60" height="38" fill="#3A6B4C"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gallery-body">
+                        <h4>Nishiki Market Lanterns</h4>
+                        <p>Vibrant covered arcade glowing with warm paper lanterns.</p>
+                    </div>
+                </article>
+
+                <!-- Artwork 12: Kamo River Stepping Stones -->
+                <article class="gallery-card tilt-card reveal lightbox-trigger" data-category="nature"
+                         data-lb-title="Kamo River Stepping Stones"
+                         data-lb-tag="Nature · Demachiyanagi"
+                         data-lb-desc="Iconic turtle-shaped stepping stones crossing sparkling turquoise water under a pastel twilight sky."
+                         data-lb-tip="A beloved local hangout spot for picnics and watching golden-hour skies.">
+                    <div class="gallery-media">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kamo River turtle stepping stones at twilight">
+                            <defs>
+                                <linearGradient id="kamoTwilight" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#8A9BB8"/>
+                                    <stop offset="50%" stop-color="#F2C8C2"/>
+                                    <stop offset="100%" stop-color="#538D9C"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="250" fill="url(#kamoTwilight)"/>
+                            <rect y="128" width="400" height="122" fill="#467E8E"/>
+                            <!-- Turtle Stepping Stones -->
+                            <g fill="#B8B0A4">
+                                <ellipse cx="65" cy="182" rx="28" ry="12"/>
+                                <ellipse cx="145" cy="176" rx="30" ry="13"/>
+                                <ellipse cx="235" cy="180" rx="29" ry="12"/>
+                                <ellipse cx="325" cy="174" rx="28" ry="12"/>
+                            </g>
+                            <g stroke="#FFFFFF" stroke-width="2" class="ripple-wave" opacity="0.4">
+                                <line x1="35" y1="205" x2="170" y2="205"/>
+                                <line x1="210" y1="222" x2="365" y2="222"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gallery-body">
+                        <h4>Kamo River Stepping Stones</h4>
+                        <p>Turtle-shaped stones crossing sparkling twilight water.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Four Distinct Seasons Interactive Cards (Switches Live Hero Canvas!) -->
+        <section id="seasons" aria-labelledby="seasons-heading">
+            <div class="section-header reveal">
+                <span class="section-kicker">Interactive Atmosphere</span>
+                <h2 id="seasons-heading">Four Distinct Seasons</h2>
+                <p class="section-subtitle">Click any season below to transform the live animated particles drifting across the hero skyline.</p>
+                <div class="atmosphere-banner" id="seasonBanner">Active Atmosphere: <strong>Spring Sakura</strong></div>
+            </div>
+
+            <!-- Artwork 13: 4 Seasonal Scenic SVG Panels -->
+            <div class="seasons-grid reveal">
+                <button type="button" class="season-card active" data-season="spring">
+                    <div class="season-art">
+                        <svg viewBox="0 0 280 158" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="280" height="158" fill="#FCEBF0"/>
+                            <path d="M0 30 Q120 65 240 40" stroke="#422C2F" stroke-width="5" fill="none"/>
+                            <circle cx="90" cy="48" r="24" fill="#F2B4C2"/><circle cx="150" cy="54" r="28" fill="#FAD6DF"/>
+                            <circle cx="215" cy="42" r="22" fill="#EC9EB0"/>
+                        </svg>
+                    </div>
+                    <div class="season-content">
+                        <h4>Spring</h4>
+                        <div class="season-months">March – May</div>
+                        <p>Floating pink sakura petals drift across serene temple courtyards.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="season-card" data-season="summer">
+                    <div class="season-art">
+                        <svg viewBox="0 0 280 158" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="280" height="158" fill="#1E382E"/>
+                            <circle cx="95" cy="70" r="5" fill="#DDF888" class="lantern-glow"/>
+                            <circle cx="185" cy="52" r="4" fill="#DDF888" class="lantern-glow alt"/>
+                            <circle cx="145" cy="108" r="4.5" fill="#DDF888" class="lantern-glow"/>
+                            <path d="M0 130 Q140 95 280 135 L280 158 L0 158 Z" fill="#2F5943"/>
+                        </svg>
+                    </div>
+                    <div class="season-content">
+                        <h4>Summer</h4>
+                        <div class="season-months">June – August</div>
+                        <p>Glowing green-gold fireflies hover above lush evening bamboo groves.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="season-card" data-season="autumn">
+                    <div class="season-art">
+                        <svg viewBox="0 0 280 158" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="280" height="158" fill="#FBE8D5"/>
+                            <circle cx="80" cy="60" r="32" fill="#C83E2B" opacity="0.9"/>
+                            <circle cx="165" cy="48" r="36" fill="#D9732F" opacity="0.88"/>
+                            <circle cx="235" cy="75" r="28" fill="#A82C22" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <div class="season-content">
+                        <h4>Autumn</h4>
+                        <div class="season-months">September – November</div>
+                        <p>Crimson and amber momiji maple leaves tumble in crisp mountain air.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="season-card" data-season="winter">
+                    <div class="season-art">
+                        <svg viewBox="0 0 280 158" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="280" height="158" fill="#233044"/>
+                            <path d="M55 110 Q140 62 225 110 Z" fill="#FFFFFF"/>
+                            <rect x="85" y="110" width="110" height="48" fill="#46556B"/>
+                            <circle cx="60" cy="40" r="3" fill="#FFFFFF" opacity="0.8"/>
+                            <circle cx="140" cy="28" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+                            <circle cx="215" cy="52" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <div class="season-content">
+                        <h4>Winter</h4>
+                        <div class="season-months">December – February</div>
+                        <p>Softly drifting snowflakes dust temple roofs in peaceful quiet.</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Dark Charcoal Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>
+                Crafted by <strong>Priya Rani</strong> ·
+                <a href="https://github.com/priyarani49" target="_blank" rel="noopener noreferrer">github.com/priyarani49</a>
+            </p>
+            <a href="#top" class="back-to-top">↑ Back to Top</a>
+        </div>
+    </footer>
+
+    <!-- Full-Screen Animated Lightbox Slideshow -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbTitle">
+        <div class="lightbox-dialog">
+            <div class="lightbox-stage" id="lbStage">
+                <button type="button" class="lb-close" id="lbClose" aria-label="Close Lightbox">×</button>
+                <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Artwork">‹</button>
+                <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next Artwork">›</button>
+            </div>
+            <div class="lightbox-info">
+                <div class="lb-meta">
+                    <span class="lb-tag" id="lbTag">Tag</span>
+                    <h3 class="lb-title" id="lbTitle">Title</h3>
+                    <p class="lb-desc" id="lbDesc">Description</p>
+                    <div class="lb-tip" id="lbTip">Tip</div>
+                </div>
+                <div class="lb-counter" id="lbCounter">1 / 11</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            let motionPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const body = document.body;
+            const toast = document.getElementById('toast');
+            let toastTimer;
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+            }
+
+            // 1. Reading Scroll Progress Bar & Sticky Navbar Frosted State
+            const progressBar = document.getElementById('scrollProgress');
+            const siteNav = document.getElementById('siteNav');
+            window.addEventListener('scroll', () => {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+                progressBar.style.transform = `scaleX(${pct})`;
+                siteNav.classList.toggle('scrolled', window.scrollY > 40);
+            }, { passive: true });
+
+            // 2. Pause / Play Motion Toggle
+            const motionBtn = document.getElementById('motionToggleBtn');
+            const motionIcon = document.getElementById('motionToggleIcon');
+            const motionLabel = document.getElementById('motionToggleLabel');
+
+            function syncMotionUI() {
+                body.classList.toggle('motion-paused', motionPaused);
+                motionBtn.setAttribute('aria-pressed', String(motionPaused));
+                motionIcon.textContent = motionPaused ? '▶' : '⏸';
+                motionLabel.textContent = motionPaused ? 'Play Motion' : 'Pause Motion';
+            }
+            syncMotionUI();
+
+            motionBtn.addEventListener('click', () => {
+                motionPaused = !motionPaused;
+                syncMotionUI();
+                showToast(motionPaused ? 'Motion paused' : 'Motion resumed');
+            });
+
+            // 3. Smooth Hero Mouse Parallax
+            const hero = document.getElementById('hero');
+            const parallaxLayers = hero.querySelectorAll('.parallax-layer');
+            hero.addEventListener('mousemove', (e) => {
+                if (motionPaused) return;
+                const rect = hero.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                parallaxLayers.forEach((layer) => {
+                    const depth = parseFloat(layer.getAttribute('data-depth') || '0.1');
+                    layer.style.transform = `translate3d(${nx * depth * -60}px, ${ny * depth * -30}px, 0)`;
+                });
+            });
+
+            // 4. Live HTML5 Canvas Seasonal Particle System
+            const canvas = document.getElementById('seasonCanvas');
+            const ctx = canvas.getContext('2d');
+            let currentSeason = 'spring';
+            let particles = [];
+
+            const seasonLabels = {
+                spring: 'Spring Sakura',
+                summer: 'Summer Fireflies',
+                autumn: 'Autumn Maples',
+                winter: 'Winter Snow'
+            };
+
+            function resizeCanvas() {
+                canvas.width = hero.offsetWidth;
+                canvas.height = hero.offsetHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function createParticle(season) {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: 4 + Math.random() * 6,
+                    speedY: season === 'summer' ? (Math.random() - 0.5) * 0.45 : 0.45 + Math.random() * 1.15,
+                    drift: (Math.random() - 0.5) * 0.8,
+                    phase: Math.random() * Math.PI * 2,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.03
+                };
+            }
+
+            function initParticles(season) {
+                currentSeason = season;
+                const count = season === 'summer' ? 32 : 42;
+                particles = Array.from({ length: count }, () => createParticle(season));
+                document.getElementById('heroAtmosphereText').textContent = `Atmosphere: ${seasonLabels[season]}`;
+                document.getElementById('seasonBanner').innerHTML = `Active Atmosphere: <strong>${seasonLabels[season]}</strong>`;
+            }
+            initParticles('spring');
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (!motionPaused) {
+                    particles.forEach((p) => {
+                        p.phase += 0.02;
+                        p.x += p.drift + Math.sin(p.phase) * 0.45;
+                        p.y += p.speedY;
+                        p.rot += p.rotSpeed;
+
+                        if (p.y > canvas.height + 20) { p.y = -15; p.x = Math.random() * canvas.width; }
+                        if (p.y < -20) { p.y = canvas.height + 15; }
+                        if (p.x > canvas.width + 20) { p.x = -15; }
+                        if (p.x < -20) { p.x = canvas.width + 15; }
+                    });
+                }
+
+                particles.forEach((p) => {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    if (currentSeason === 'spring') {
+                        ctx.fillStyle = 'rgba(248, 200, 212, 0.78)';
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size * 0.9, p.size * 0.5, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (currentSeason === 'summer') {
+                        const glow = 0.45 + Math.sin(p.phase * 2) * 0.4;
+                        ctx.fillStyle = `rgba(224, 248, 130, ${glow})`;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (currentSeason === 'autumn') {
+                        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(200, 62, 43, 0.85)' : 'rgba(224, 132, 48, 0.82)';
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size, p.size * 0.45, 0.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+
+            // Season Card Switching
+            document.querySelectorAll('.season-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.season-card').forEach((c) => c.classList.remove('active'));
+                    card.classList.add('active');
+                    const s = card.getAttribute('data-season');
+                    initParticles(s);
+                    showToast(`Atmosphere switched to ${seasonLabels[s]}`);
+                });
+            });
+
+            // 5. Scroll Reveal + Expanding HR + Count-Up Facts
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        if (entry.target.classList.contains('facts-row')) {
+                            entry.target.querySelectorAll('[data-count]').forEach((el) => {
+                                if (el.dataset.done) return;
+                                el.dataset.done = '1';
+                                const target = parseInt(el.dataset.count, 10);
+                                const suffix = el.dataset.suffix || '';
+                                const start = performance.now();
+                                const dur = 1100;
+                                function step(now) {
+                                    const p = Math.min(1, (now - start) / dur);
+                                    const eased = 1 - Math.pow(1 - p, 3);
+                                    el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+                                    if (p < 1) requestAnimationFrame(step);
+                                }
+                                requestAnimationFrame(step);
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.16 });
+
+            document.querySelectorAll('.reveal, hr, .facts-row').forEach((el) => observer.observe(el));
+
+            // 6. Subtle 3D Card Tilt on Hover
+            document.querySelectorAll('.tilt-card').forEach((card) => {
+                card.addEventListener('mousemove', (e) => {
+                    if (motionPaused) return;
+                    const r = card.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateX(${y * -6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            // 7. Interactive Wishlist Hearts with Sparkle Burst & localStorage
+            const savedSet = new Set(JSON.parse(localStorage.getItem('kyotoWishlist') || '[]'));
+            const wishlistCountEl = document.getElementById('wishlistCount');
+
+            function updateWishlistUI() {
+                wishlistCountEl.textContent = savedSet.size;
+                document.querySelectorAll('.save-btn').forEach((btn) => {
+                    const place = btn.getAttribute('data-place');
+                    const isSaved = savedSet.has(place);
+                    btn.classList.toggle('saved', isSaved);
+                    btn.querySelector('svg').setAttribute('fill', isSaved ? 'currentColor' : 'none');
+                });
+            }
+            updateWishlistUI();
+
+            function burstSparkles(x, y) {
+                for (let i = 0; i < 8; i++) {
+                    const s = document.createElement('span');
+                    s.className = 'sparkle';
+                    const angle = (Math.PI * 2 * i) / 8;
+                    const dist = 24 + Math.random() * 18;
+                    s.style.left = `${x}px`;
+                    s.style.top = `${y}px`;
+                    s.style.background = i % 2 === 0 ? '#C83E2B' : '#C89B3C';
+                    s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                    s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+                    document.body.appendChild(s);
+                    setTimeout(() => s.remove(), 650);
+                }
+            }
+
+            document.querySelectorAll('.save-btn').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const place = btn.getAttribute('data-place');
+                    if (savedSet.has(place)) {
+                        savedSet.delete(place);
+                        showToast(`Removed ${place} from wishlist`);
+                    } else {
+                        savedSet.add(place);
+                        btn.classList.remove('bouncing');
+                        void btn.offsetWidth;
+                        btn.classList.add('bouncing');
+                        const rect = btn.getBoundingClientRect();
+                        burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        showToast(`Saved ${place} to your wishlist`);
+                    }
+                    localStorage.setItem('kyotoWishlist', JSON.stringify([...savedSet]));
+                    updateWishlistUI();
+                });
+            });
+
+            document.getElementById('wishlistNavBtn').addEventListener('click', () => {
+                if (savedSet.size === 0) {
+                    showToast('Tap any ♥ on a landmark to save it!');
+                } else {
+                    showToast(`Saved (${savedSet.size}): ${[...savedSet].join(', ')}`);
+                }
+            });
+
+            // 8. Gallery Filter Pills
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryCards = document.querySelectorAll('.gallery-card');
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.getAttribute('data-filter');
+                    galleryCards.forEach((card) => {
+                        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                        card.classList.toggle('is-hidden', !match);
+                    });
+                });
+            });
+
+            // 9. Full-Screen Animated Lightbox Slideshow
+            const triggers = [...document.querySelectorAll('.lightbox-trigger')];
+            const lightbox = document.getElementById('lightbox');
+            const lbStage = document.getElementById('lbStage');
+            const lbTitle = document.getElementById('lbTitle');
+            const lbTag = document.getElementById('lbTag');
+            const lbDesc = document.getElementById('lbDesc');
+            const lbTip = document.getElementById('lbTip');
+            const lbCounter = document.getElementById('lbCounter');
+            let lbIndex = 0;
+
+            function openLightbox(idx) {
+                lbIndex = (idx + triggers.length) % triggers.length;
+                const el = triggers[lbIndex];
+                const svg = el.querySelector('svg');
+                const oldSvg = lbStage.querySelector('svg');
+                if (oldSvg) oldSvg.remove();
+                if (svg) lbStage.appendChild(svg.cloneNode(true));
+                lbTag.textContent = el.dataset.lbTag || 'Kyoto Postcard';
+                lbTitle.textContent = el.dataset.lbTitle || '';
+                lbDesc.textContent = el.dataset.lbDesc || '';
+                lbTip.textContent = `Tip: ${el.dataset.lbTip || ''}`;
+                lbCounter.textContent = `${lbIndex + 1} / ${triggers.length}`;
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+            }
+
+            triggers.forEach((el, idx) => {
+                el.addEventListener('click', () => openLightbox(idx));
+            });
+
+            document.getElementById('lbClose').addEventListener('click', closeLightbox);
+            document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIndex - 1));
+            document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIndex + 1));
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+                if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+            });
+        })();
+    </script>
+</body>
+</html>
